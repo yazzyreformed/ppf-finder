@@ -2,18 +2,27 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1013">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PPF Türkiye">
+<meta name="description" content="PPF uygulayıcıları ve tedarikçileri topluluğu: atölye rehberi, ücretsiz numune, WhatsApp grubu.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>PPF Türkiye – Uygulayıcılar ve Tedarikçiler</title>
 <style>
 :root{--bg:#0e1013;--card:#171a20;--line:#262b34;--tx:#eef1f5;--mut:#9aa4b2;--ac:#25d366;--ac2:#3b82f6}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
 a{color:var(--ac2);text-decoration:none}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
 .logo{font-weight:700;letter-spacing:.3px}.logo span{color:var(--ac)}
 nav a.btn{padding:8px 14px;font-size:14px}
-.btn{display:inline-block;background:var(--ac);color:#06210f;font-weight:600;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;text-align:center;background:var(--ac);color:#06210f;font-weight:600;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-size:15px}
 .btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
 .hero{padding:48px 0 36px}
 .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px}
@@ -24,7 +33,7 @@ nav a.btn{padding:8px 14px;font-size:14px}
 section{padding:36px 0;border-top:1px solid var(--line)}
 h2{margin:0 0 6px;font-size:24px}.sub{color:var(--mut);margin:0 0 20px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input,select,textarea{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px 13px;font-size:15px;font-family:inherit;width:100%}
+input,select,textarea{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:12px 13px;font-size:16px;min-height:46px;font-family:inherit;width:100%}
 .tools input{flex:2;min-width:180px}.tools select{flex:1;min-width:140px;width:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -38,7 +47,23 @@ label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ok{background:#12301f;color:var(--ac);padding:12px 14px;border-radius:10px;display:none}
 footer{padding:28px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:560px){.two{grid-template-columns:1fr}}
+.bar{display:none}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .two{grid-template-columns:1fr}
+  nav a.btn{display:none}
+  .hero{padding:24px 0 24px}
+  .hero p{font-size:16px}
+  .hero .row .btn{flex:1}
+  .stats{gap:18px}
+  .tools select,.tools input{flex:1 1 100%;width:100%}
+  .grid{grid-template-columns:1fr}
+  form{max-width:none}
+  form .btn{width:100%}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,16,19,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:10}
+  .bar .btn{flex:1;padding:12px 8px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -66,7 +91,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
     <h2>Atölye rehberi</h2>
     <p class="sub">Haritada PPF / boya koruma filmi hizmeti veren atölyeler. İlçeye göre filtrele.</p>
     <div class="tools">
-      <input id="q" type="search" placeholder="Firma ara…">
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Firma ara…">
       <select id="ilce"><option value="">Tüm ilçeler</option></select>
     </div>
     <div class="count" id="count"></div>
@@ -83,7 +108,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
         <div><label>Firma adı</label><input name="firma" required></div>
       </div>
       <div class="two">
-        <div><label>Telefon (WhatsApp)</label><input name="tel" type="tel" required></div>
+        <div><label>Telefon (WhatsApp)</label><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
         <div><label>İl / İlçe</label><input name="il" placeholder="Ankara / Yenimahalle" required></div>
       </div>
       <div><label>Adres</label><textarea name="adres" rows="2" required></textarea></div>
@@ -103,7 +128,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
         <div><label>İl / İlçe</label><input name="il" required></div>
       </div>
       <div class="two">
-        <div><label>Telefon</label><input name="tel" type="tel" required></div>
+        <div><label>Telefon</label><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
         <div><label>Instagram / web</label><input name="web"></div>
       </div>
       <div><label>Kullandığınız PPF markaları</label><input name="marka" placeholder="STEK, XPEL, LLumar…"></div>
@@ -118,6 +143,11 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
   </footer>
 </div>
 
+<div class="bar">
+  <a class="btn" id="joinBar" href="#" target="_blank" rel="noopener">Gruba katıl</a>
+  <a class="btn alt" href="#numune">Numune iste</a>
+</div>
+
 <script src="data.js"></script>
 <script>
 // ---- AYAR: grup davet linkini ve numune bildirim numarasını buraya yaz ----
@@ -126,6 +156,7 @@ const CONFIG = {
   notifyPhone: "90XXXXXXXXXX"   // numune taleplerinin WhatsApp'la düşeceği numara (ülke kodlu, + olmadan)
 };
 document.getElementById("joinTop").href = CONFIG.groupInvite;
+document.getElementById("joinBar").href = CONFIG.groupInvite;
 
 const data = (window.FIRMALAR || []);
 const ilceler = [...new Set(data.map(d => d.ilce))].sort((a,b)=>a.localeCompare(b,"tr"));
