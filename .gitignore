@@ -1,0 +1,6 @@
+.env
+*.csv
+cikti/
+.claude/
+__pycache__/
+.DS_Store

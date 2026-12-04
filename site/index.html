@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPF Türkiye – Uygulayıcılar ve Tedarikçiler</title>
+<style>
+:root{--bg:#0e1013;--card:#171a20;--line:#262b34;--tx:#eef1f5;--mut:#9aa4b2;--ac:#25d366;--ac2:#3b82f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+a{color:var(--ac2);text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:700;letter-spacing:.3px}.logo span{color:var(--ac)}
+nav a.btn{padding:8px 14px;font-size:14px}
+.btn{display:inline-block;background:var(--ac);color:#06210f;font-weight:600;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.hero{padding:48px 0 36px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px}
+.hero p{color:var(--mut);font-size:18px;max-width:620px;margin:0 0 24px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:30px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.stats b{display:block;color:var(--tx);font-size:22px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 6px;font-size:24px}.sub{color:var(--mut);margin:0 0 20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px 13px;font-size:15px;font-family:inherit;width:100%}
+.tools input{flex:2;min-width:180px}.tools select{flex:1;min-width:140px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{font-size:15px;margin:0 0 6px;line-height:1.3}
+.meta{color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#12301f;color:var(--ac);margin-bottom:8px}
+.count{color:var(--mut);font-size:13px;margin:10px 0}
+.more{margin-top:16px;text-align:center}
+form{display:grid;gap:12px;max-width:560px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{background:#12301f;color:var(--ac);padding:12px 14px;border-radius:10px;display:none}
+footer{padding:28px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">PPF <span>Türkiye</span></div>
+    <a class="btn" id="joinTop" href="#" target="_blank" rel="noopener">WhatsApp grubuna katıl</a>
+  </nav>
+
+  <header class="hero">
+    <h1>PPF uygulayıcılarını ve tedarikçilerini bir araya getiriyoruz.</h1>
+    <p>Atölyeni haritada göster, tedarikçilerden ücretsiz numune iste, sektörü takip eden topluluğa katıl.</p>
+    <div class="row">
+      <a class="btn" href="#numune">Numune iste</a>
+      <a class="btn alt" href="#rehber">Atölye rehberi</a>
+    </div>
+    <div class="stats">
+      <div><b id="stFirma">–</b>atölye rehberde</div>
+      <div><b id="stIlce">–</b>ilçe</div>
+      <div><b>217+</b>topluluk üyesi</div>
+    </div>
+  </header>
+
+  <section id="rehber">
+    <h2>Atölye rehberi</h2>
+    <p class="sub">Haritada PPF / boya koruma filmi hizmeti veren atölyeler. İlçeye göre filtrele.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Firma ara…">
+      <select id="ilce"><option value="">Tüm ilçeler</option></select>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="list"></div>
+    <div class="more"><button class="btn alt" id="more">Daha fazla göster</button></div>
+  </section>
+
+  <section id="numune">
+    <h2>Ücretsiz numune iste</h2>
+    <p class="sub">Tedarikçilerimizin ürünlerini denemek için bilgilerini bırak. Ankara'dakilere elden, diğer illere kargoyla ulaştırırız.</p>
+    <form id="fNumune">
+      <div class="two">
+        <div><label>Ad Soyad</label><input name="ad" required></div>
+        <div><label>Firma adı</label><input name="firma" required></div>
+      </div>
+      <div class="two">
+        <div><label>Telefon (WhatsApp)</label><input name="tel" type="tel" required></div>
+        <div><label>İl / İlçe</label><input name="il" placeholder="Ankara / Yenimahalle" required></div>
+      </div>
+      <div><label>Adres</label><textarea name="adres" rows="2" required></textarea></div>
+      <div><label>Hangi ürün / ihtiyaç?</label>
+        <select name="urun"><option>PPF reaktivatör / bakım</option><option>PPF film</option><option>Cam filmi</option><option>Seramik kaplama</option><option>Diğer</option></select></div>
+      <button class="btn" type="submit">Numune talebi gönder</button>
+      <div class="ok" id="okN"></div>
+    </form>
+  </section>
+
+  <section id="ekle">
+    <h2>Firmanı rehbere ekle</h2>
+    <p class="sub">PPF uygulayan bir atölyeysen kendini ekle. Onay verirsen telefon ve sosyal medya bilgin de gösterilir.</p>
+    <form id="fEkle">
+      <div class="two">
+        <div><label>Firma adı</label><input name="firma" required></div>
+        <div><label>İl / İlçe</label><input name="il" required></div>
+      </div>
+      <div class="two">
+        <div><label>Telefon</label><input name="tel" type="tel" required></div>
+        <div><label>Instagram / web</label><input name="web"></div>
+      </div>
+      <div><label>Kullandığınız PPF markaları</label><input name="marka" placeholder="STEK, XPEL, LLumar…"></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;color:var(--tx)"><input type="checkbox" required style="width:auto;margin-top:4px">Bilgilerimin rehberde yayınlanmasına izin veriyorum.</label>
+      <button class="btn" type="submit">Rehbere ekle</button>
+      <div class="ok" id="okE"></div>
+    </form>
+  </section>
+
+  <footer>
+    PPF Türkiye · Prototip · Rehberdeki firma bilgileri Google Haritalar'da herkese açık kayıtlardan derlenmiştir; kaldırmak için bize yazın.
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+// ---- AYAR: grup davet linkini ve numune bildirim numarasını buraya yaz ----
+const CONFIG = {
+  groupInvite: "https://chat.whatsapp.com/BURAYA_DAVET_KODU",
+  notifyPhone: "90XXXXXXXXXX"   // numune taleplerinin WhatsApp'la düşeceği numara (ülke kodlu, + olmadan)
+};
+document.getElementById("joinTop").href = CONFIG.groupInvite;
+
+const data = (window.FIRMALAR || []);
+const ilceler = [...new Set(data.map(d => d.ilce))].sort((a,b)=>a.localeCompare(b,"tr"));
+const sel = document.getElementById("ilce");
+ilceler.forEach(i => { const o = document.createElement("option"); o.value = i; o.textContent = i; sel.appendChild(o); });
+document.getElementById("stFirma").textContent = data.length;
+document.getElementById("stIlce").textContent = ilceler.length;
+
+let shown = 30;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+  const q = document.getElementById("q").value.toLocaleLowerCase("tr");
+  const ilce = sel.value;
+  const f = data.filter(d => (!ilce || d.ilce===ilce) && (!q || d.ad.toLocaleLowerCase("tr").includes(q)));
+  document.getElementById("count").textContent = f.length + " firma";
+  document.getElementById("list").innerHTML = f.slice(0, shown).map(d => `
+    <div class="card">
+      ${d.skor>=4 ? '<span class="tag">PPF uzmanı</span>' : ''}
+      <h3>${esc(d.ad)}</h3>
+      <div class="meta"><span>${esc(d.ilce)}, ${esc(d.il)}</span>
+      <span>${d.puan ? "★ "+d.puan+" ("+d.yorum+")" : ""}</span></div>
+      ${d.harita ? `<div class="meta" style="margin-top:8px"><a href="${esc(d.harita)}" target="_blank" rel="noopener">Haritada aç →</a></div>` : ""}
+    </div>`).join("");
+  document.getElementById("more").style.display = f.length > shown ? "" : "none";
+}
+document.getElementById("q").addEventListener("input", ()=>{shown=30;render()});
+sel.addEventListener("change", ()=>{shown=30;render()});
+document.getElementById("more").addEventListener("click", ()=>{shown+=30;render()});
+render();
+
+// ---- Formlar: şimdilik tarayıcıda saklar + WhatsApp mesajı hazırlar ----
+function save(key, obj){
+  const arr = JSON.parse(localStorage.getItem(key) || "[]"); arr.push({...obj, tarih:new Date().toISOString()});
+  localStorage.setItem(key, JSON.stringify(arr));
+}
+function handle(formId, okId, key, buildMsg, okText){
+  document.getElementById(formId).addEventListener("submit", e => {
+    e.preventDefault();
+    const obj = Object.fromEntries(new FormData(e.target));
+    save(key, obj);
+    const ok = document.getElementById(okId);
+    const url = "https://wa.me/" + CONFIG.notifyPhone + "?text=" + encodeURIComponent(buildMsg(obj));
+    ok.innerHTML = okText + ` <a href="${url}" target="_blank" rel="noopener">WhatsApp'tan da bildir →</a>`;
+    ok.style.display = "block"; e.target.reset();
+  });
+}
+handle("fNumune","okN","numuneTalepleri",
+  o => `Numune talebi\n${o.ad} – ${o.firma}\n${o.tel}\n${o.il}\n${o.adres}\nÜrün: ${o.urun}`,
+  "Talebin kaydedildi, teşekkürler.");
+handle("fEkle","okE","firmaBasvurulari",
+  o => `Rehber başvurusu\n${o.firma} – ${o.il}\n${o.tel}\n${o.web||""}\nMarkalar: ${o.marka||""}`,
+  "Başvurun alındı.");
+</script>
+</body>
+</html>
