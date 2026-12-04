@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cikti/ppf_firmalar.csv -> site/data.js (sadece isim, ilçe, puan, harita linki; telefon yayınlanmaz)."""
+"""cikti/ppf_firmalar.csv -> docs/data.js (sadece isim, ilçe, puan, harita linki; telefon yayınlanmaz)."""
 import csv
 import json
 import os
@@ -17,7 +17,7 @@ for r in rows:
         "skor": int(r["ppf_skor"]), "harita": r["harita_linki"],
     })
 out.sort(key=lambda x: -x["skor"])
-os.makedirs(os.path.join(HERE, "site"), exist_ok=True)
-with open(os.path.join(HERE, "site", "data.js"), "w", encoding="utf-8") as f:
+os.makedirs(os.path.join(HERE, "docs"), exist_ok=True)
+with open(os.path.join(HERE, "docs", "data.js"), "w", encoding="utf-8") as f:
     f.write("window.FIRMALAR = " + json.dumps(out, ensure_ascii=False) + ";\n")
-print(len(out), "firma -> site/data.js")
+print(len(out), "firma -> docs/data.js")
