@@ -3,6 +3,9 @@
 import csv
 import json
 import os
+import re
+
+ANKARA = {"Akyurt","Altındağ","Ayaş","Bala","Beypazarı","Çamlıdere","Çankaya","Çubuk","Elmadağ","Etimesgut","Evren","Gölbaşı","Güdül","Haymana","Kahramankazan","Kalecik","Keçiören","Kızılcahamam","Mamak","Nallıhan","Polatlı","Pursaklar","Sincan","Şereflikoçhisar","Yenimahalle"}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 rows = list(csv.DictReader(open(os.path.join(HERE, "cikti", "ppf_firmalar.csv"), encoding="utf-8-sig")))
@@ -10,8 +13,9 @@ out = []
 for r in rows:
     if r["oncelik"] == "düşük":
         continue
+    ilce = r["ilce"] if r["ilce"] in ANKARA else ("Altındağ" if r["ilce"].endswith("Altındağ") else "Diğer")
     out.append({
-        "ad": r["isim"], "ilce": r["ilce"] or "Diğer", "il": r["il"] or "Ankara",
+        "ad": re.sub(r"\s+", " ", r["isim"]).strip(), "ilce": ilce, "il": r["il"] or "Ankara",
         "puan": float(r["puan"]) if r["puan"] else None,
         "yorum": int(r["yorum_sayisi"]) if r["yorum_sayisi"] else 0,
         "skor": int(r["ppf_skor"]), "harita": r["harita_linki"],
